@@ -17,7 +17,8 @@ Every time you open it, the app:
 3. shows upcoming trains leaving from there towards the other station for the
    **next 2 hours**, with live delays, platform and train number. Cancelled
    departures remain visible when their scheduled time is still upcoming and
-   are clearly marked and struck through. Departures from the last 10 minutes
+   are clearly marked and struck through. Delayed trains show the expected departure
+   time prominently in red, with the original scheduled time just below it. Departures from the last 10 minutes
    remain briefly visible with a strikethrough, while delayed trains stay
    visible until their effective departure time.
 
