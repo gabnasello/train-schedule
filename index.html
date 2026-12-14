@@ -140,6 +140,16 @@ const CONFIG = {
   .row .time{
     font-size: 21px;
     font-weight:700;
+    line-height:1.05;
+  }
+  .row .time.delayed-time{ color:var(--red); }
+  .row .scheduled-time{
+    color:var(--amber);
+    font-size:10px;
+    line-height:1;
+    text-decoration:line-through;
+    text-decoration-color:var(--red);
+    opacity:.9;
   }
   .row .via{
     color: var(--grey);
@@ -645,12 +655,15 @@ function renderRow(c, isNext, isPast){
   const delaySec = parseInt(dep.delay || '0', 10);
   const platform = dep.platform || '?';
   const vehicle = (dep.vehicleinfo && dep.vehicleinfo.shortname) || (c.vehicle || '').split('.').pop() || '';
-  const delayLabel = delaySec > 0
-    ? `<span class="delay late">+${Math.round(delaySec/60)}′</span>`
+  const delayed = delaySec > 0;
+  const expectedTime = delayed ? fmtTime(String(Math.floor(depEffectiveMs(c)/1000))) : fmtTime(dep.time);
+  const delayLabel = delayed
+    ? `<span class="delay late">+${Math.round(delaySec/60)} min</span>`
     : `<span class="delay ontime">op tijd</span>`;
   const canceled = dep.canceled === '1';
   return `<div class="row ${isNext ? 'next' : ''} ${isPast ? 'past' : ''} ${canceled ? 'cancelled' : ''} flap">
-    <div class="time">${fmtTime(dep.time)}</div>
+    <div class="time ${delayed ? 'delayed-time' : ''}">${delayed ? expectedTime : fmtTime(dep.time)}</div>
+    ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} gepland</div>` : ''}
     <div class="via">${vehicle}</div>
     <div class="meta">
       <span class="plat">${platform}</span>
