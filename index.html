@@ -662,7 +662,7 @@ function renderRow(c, isNext, isPast){
   const canceled = dep.canceled === '1';
   return `<div class="row ${isNext ? 'next' : ''} ${isPast ? 'past' : ''} ${canceled ? 'cancelled' : ''} flap">
     <div class="time ${delayed ? 'delayed-time' : ''}">${delayed ? expectedTime : fmtTime(dep.time)}</div>
-    ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} scheduled</div>` : ''}
+    ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} gepland</div>` : ''}
     <div class="via">${vehicle}</div>
     <div class="meta">
       <span class="plat">${platform}</span>
