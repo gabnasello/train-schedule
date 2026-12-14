@@ -147,8 +147,7 @@ const CONFIG = {
     color:var(--amber);
     font-size:10px;
     line-height:1;
-    text-decoration:line-through;
-    text-decoration-color:var(--red);
+    text-decoration:none;
     opacity:.9;
   }
   .row .via{
@@ -663,7 +662,7 @@ function renderRow(c, isNext, isPast){
   const canceled = dep.canceled === '1';
   return `<div class="row ${isNext ? 'next' : ''} ${isPast ? 'past' : ''} ${canceled ? 'cancelled' : ''} flap">
     <div class="time ${delayed ? 'delayed-time' : ''}">${delayed ? expectedTime : fmtTime(dep.time)}</div>
-    ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} gepland</div>` : ''}
+    ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} scheduled</div>` : ''}
     <div class="via">${vehicle}</div>
     <div class="meta">
       <span class="plat">${platform}</span>
