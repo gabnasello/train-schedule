@@ -165,11 +165,44 @@ const CONFIG = {
     font-size: 11px;
   }
   .row .plat{
-    color: var(--amber);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:48px;
+    padding:4px 8px;
+    border:1px solid var(--amber-dim);
+    border-radius:4px;
+    background:rgba(255,179,0,0.10);
+    color:var(--amber);
+    font-size:15px;
+    font-weight:700;
+    line-height:1;
+    letter-spacing:.5px;
+    text-shadow:0 0 7px var(--amber-glow);
   }
   .row .plat::before{
-    content: "Sp. ";
-    color: var(--grey);
+    content:"SPOOR ";
+    color:var(--grey);
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.5px;
+    margin-right:4px;
+    text-shadow:none;
+  }
+  .row .platform-changed .plat{
+    border:2px solid var(--red);
+    background:rgba(255,93,93,0.16);
+    color:#fff;
+    font-size:17px;
+    box-shadow:0 0 12px rgba(255,93,93,0.24);
+  }
+  .row .platform-changed .plat::before{ color:#ffb0b0; }
+  .row .platform-change-label{
+    color:var(--red);
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:.6px;
+    white-space:nowrap;
   }
   .row .delay{
     font-size: 11px;
@@ -652,7 +685,9 @@ async function load(quiet){
 function renderRow(c, isNext, isPast){
   const dep = c.departure;
   const delaySec = parseInt(dep.delay || '0', 10);
-  const platform = dep.platform || '?';
+  const platform = dep.platform || (dep.platforminfo && dep.platforminfo.name) || '?';
+  // iRail marks a platform as non-normal when it has been changed.
+  const platformChanged = !!(dep.platforminfo && dep.platforminfo.normal === '0');
   const vehicle = (dep.vehicleinfo && dep.vehicleinfo.shortname) || (c.vehicle || '').split('.').pop() || '';
   const delayed = delaySec > 0;
   const expectedTime = delayed ? fmtTime(String(Math.floor(depEffectiveMs(c)/1000))) : fmtTime(dep.time);
@@ -660,12 +695,13 @@ function renderRow(c, isNext, isPast){
     ? `<span class="delay late">+${Math.round(delaySec/60)} min</span>`
     : `<span class="delay ontime">op tijd</span>`;
   const canceled = dep.canceled === '1';
-  return `<div class="row ${isNext ? 'next' : ''} ${isPast ? 'past' : ''} ${canceled ? 'cancelled' : ''} flap">
+  return `<div class="row ${isNext ? 'next' : ''} ${isPast ? 'past' : ''} ${canceled ? 'cancelled' : ''} ${platformChanged ? 'platform-changed' : ''} flap">
     <div class="time ${delayed ? 'delayed-time' : ''}">${delayed ? expectedTime : fmtTime(dep.time)}</div>
     ${delayed ? `<div class="scheduled-time">${fmtTime(dep.time)} gepland</div>` : ''}
     <div class="via">${vehicle}</div>
     <div class="meta">
       <span class="plat">${platform}</span>
+      ${platformChanged ? '<span class="platform-change-label">GEWIJZIGD</span>' : ''}
       ${canceled ? '<span class="delay late">geschrapt</span>' : delayLabel}
     </div>
   </div>`;
